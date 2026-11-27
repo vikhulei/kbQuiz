@@ -1,0 +1,1 @@
+This is knowledge base quiz for personal use

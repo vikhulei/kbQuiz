@@ -18,20 +18,11 @@ import {
     RevealedAnswer
 } from "./QuestionCard.styles";
 
-// Temporary question for testing
-const question = {
-    id: "net-001",
-    type: "multiple-choice",
-    category: "Networking",
-    question: "Which protocol resolves domain names to IP addresses?",
-    options: ["DHCP", "DNS", "SMTP", "SNMP"],
-    answer: "DNS",
-    explanation: "DNS resolves domain names to IP addresses."
-};
 
-function QuestionCard() {
+const QuestionCard = ({ question }) => {
 
     const [revealed, setRevealed] = useState(false);
+    if (!question) return null;
 
     return (
         <Card>
@@ -46,16 +37,16 @@ function QuestionCard() {
 
             {/* Multiple Choice / True or False */}
             {(question.type === "multiple-choice" ||
-              question.type === "true-false") && (
-                <OptionsGroup>
-                    {question.options.map((option) => (
-                        <AnswerOption key={option}>
-                            <LuCircle size={22} />
-                            {option}
-                        </AnswerOption>
-                    ))}
-                </OptionsGroup>
-            )}
+                question.type === "true-false") && (
+                    <OptionsGroup>
+                        {question.options.map((option) => (
+                            <AnswerOption key={option}>
+                                <LuCircle size={22} />
+                                {option}
+                            </AnswerOption>
+                        ))}
+                    </OptionsGroup>
+                )}
 
             {/* Written Answer */}
             {question.type === "written" && (

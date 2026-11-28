@@ -1,4 +1,7 @@
 import GlobalStyles from "./Global.styles";
+
+import { useState } from "react";
+
 import {
   QuizContainer,
 } from "./App.styles";
@@ -12,13 +15,12 @@ import { allQuestions, categories } from "./data";
 
 function App() {
 
-console.log("Questions:", allQuestions);
-console.log("Total questions:", allQuestions.length);
-console.log("Categories:", categories);
-
-  // 3. State
+  const [questions, setQuestions] = useState(allQuestions)
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   // 4. Derived values
+  const currentQuestion = questions[currentIndex];
+  const totalQuestions = questions.length;
 
   // 5. Event handlers and quiz logic
 
@@ -32,17 +34,17 @@ console.log("Categories:", categories);
         <HeaderSection />
         <CategorySelector />
         <ProgressSection />
-        <QuestionCard />
+        <QuestionCard
+          key={currentQuestion?.id}
+          question={currentQuestion}
+        />
         <FeedbackCard
-          isCorrect={false}
-          correctAnswer="DNS"
-          explanation="DNS resolves domain names to IP addresses."
-          addedToReview={true}
+          isCorrect={null}
         />
         <ActionButton
-          label="Restart Quiz"
-          disabled={false}
-          onClick={() => console.log("Next question")}
+          label="Next Question"
+          disabled={true}
+          // onClick={() => console.log("Next question")}
         />
 
       </QuizContainer>

@@ -109,6 +109,10 @@ export const AnswerInput = styled.input`
         outline: none;
         border-color: var(--color-primary);
     }
+    &:disabled {
+        opacity: 0.7;
+        cursor: default;
+    }
 `;
 
 export const QuestionHint = styled.p`
@@ -135,9 +139,12 @@ export const QuestionButton = styled.button`
     font-weight: 600;
 
     transition: background-color 0.2s;
-
-    &:hover {
+    &:hover:not(:disabled) {
         background-color: var(--color-surface);
+    }
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
     }
 `;
 

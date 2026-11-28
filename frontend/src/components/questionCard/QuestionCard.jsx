@@ -25,7 +25,10 @@ const QuestionCard = ({
     question,
     selectedAnswer,
     isAnswered,
-    onAnswerSelect
+    onAnswerSelect,
+    writtenAnswer,
+    onWrittenAnswerChange,
+    onWrittenSubmit
 }) => {
 
     const [revealed, setRevealed] = useState(false);
@@ -87,8 +90,25 @@ const QuestionCard = ({
                         type="text"
                         aria-label="Your answer"
                         placeholder="Type your answer..."
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={writtenAnswer}
+                        disabled={isAnswered}
+                        onChange={(e) =>
+                            onWrittenAnswerChange(e.target.value)
+                        }
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                e.preventDefault();
+                                onWrittenSubmit();
+                            }
+                        }}
                     />
-                    <QuestionButton>
+                    <QuestionButton
+                        type="button"
+                        disabled={isAnswered || !writtenAnswer.trim()}
+                        onClick={onWrittenSubmit}
+                    >
                         <LuCheck size={20} />
                         Check Answer
                     </QuestionButton>

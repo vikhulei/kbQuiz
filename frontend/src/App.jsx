@@ -17,49 +17,55 @@ import { allQuestions, categories } from "./data";
 //Fisher–Yates shuffle algorithm. It provides an unbiased random ordering
 
 const shuffleQuestions = (questions) => {
-
   const shuffled = [...questions];
-
   for (let i = shuffled.length - 1; i > 0; i--) {
-
     const j = Math.floor(Math.random() * (i + 1));
-
     [shuffled[i], shuffled[j]] =
       [shuffled[j], shuffled[i]];
   }
-
   return shuffled;
 }
 
 //This function combines filtering and shuffling in one place, allowing us to reuse it in multiple event handlers.
 
 const prepareQuestions = (category, isShuffled) => {
-
   const filteredQuestions = category === "all"
     ? allQuestions
     : allQuestions.filter(
       question => question.category === category
     );
-
   return isShuffled
     ? shuffleQuestions(filteredQuestions)
     : filteredQuestions;
 }
 
 
+const normalizeAnswer = (answer) => {
+  return answer
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+
+
 function App() {
 
   const [questions, setQuestions] = useState(allQuestions)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [currentIndex, setCurrentIndex] = useState(2)
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isShuffled, setIsShuffled] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isCorrect, setIsCorrect] = useState(null);
+  const [writtenAnswer, setWrittenAnswer] = useState("");
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
   const totalQuestions = questions.length;
   const isAnswered = isCorrect !== null;
+  const correctAnswer = currentQuestion?.type === "written"
+    ? currentQuestion.answers.join(" / ")
+    : currentQuestion?.answer;
 
   // 5. Event handlers and quiz logic
   const handleCategoryChange = (category) => {
@@ -89,9 +95,22 @@ function App() {
     );
   };
 
+  const handleWrittenSubmit = () => {
+    if (isAnswered || !currentQuestion) return;
+    if (currentQuestion.type !== "written") return;
+    if (!writtenAnswer.trim()) return;
+    const normalizedInput = normalizeAnswer(writtenAnswer);
+    const correct = currentQuestion.answers.some(
+      answer => normalizeAnswer(answer) === normalizedInput
+    );
+    setSelectedAnswer(writtenAnswer);
+    setIsCorrect(correct);
+  };
+
   const resetAnswerState = () => {
     setSelectedAnswer(null);
     setIsCorrect(null);
+    setWrittenAnswer("");
   };
 
   // 6. Effects
@@ -117,10 +136,13 @@ function App() {
           selectedAnswer={selectedAnswer}
           isAnswered={isAnswered}
           onAnswerSelect={handleAnswerSelect}
+          writtenAnswer={writtenAnswer}
+          onWrittenAnswerChange={setWrittenAnswer}
+          onWrittenSubmit={handleWrittenSubmit}
         />
         <FeedbackCard
           isCorrect={isCorrect}
-          correctAnswer={currentQuestion?.answer}
+          correctAnswer={correctAnswer}
           explanation={currentQuestion?.explanation}
           addedToReview={false}
         />

@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import {
     LuCircle,
+    LuCircleCheck,
+    LuCircleX,
     LuEye,
     LuCheck
 } from "react-icons/lu";
@@ -19,18 +21,33 @@ import {
 } from "./QuestionCard.styles";
 
 
-const QuestionCard = ({ question }) => {
+const QuestionCard = ({
+    question,
+    selectedAnswer,
+    isAnswered,
+    onAnswerSelect
+}) => {
 
     const [revealed, setRevealed] = useState(false);
+
     if (!question) return null;
+
+    const getOptionStatus = (option) => {
+        if (!isAnswered) return "default";
+        if (option === question.answer) {
+            return "correct";
+        }
+        if (option === selectedAnswer) {
+            return "incorrect";
+        }
+        return "default";
+    };
 
     return (
         <Card>
-
             <QuestionCategory>
                 {question.category}
             </QuestionCategory>
-
             <QuestionText>
                 {question.question}
             </QuestionText>
@@ -39,12 +56,27 @@ const QuestionCard = ({ question }) => {
             {(question.type === "multiple-choice" ||
                 question.type === "true-false") && (
                     <OptionsGroup>
-                        {question.options.map((option) => (
-                            <AnswerOption key={option}>
-                                <LuCircle size={22} />
-                                {option}
-                            </AnswerOption>
-                        ))}
+                        {question.options.map((option) => {
+                            const status = getOptionStatus(option);
+                            return (
+                                <AnswerOption
+                                    key={option}
+                                    type="button"
+                                    $status={status}
+                                    disabled={isAnswered}
+                                    onClick={() => onAnswerSelect(option)}
+                                >
+                                    {status === "correct" ? (
+                                        <LuCircleCheck size={22} />
+                                    ) : status === "incorrect" ? (
+                                        <LuCircleX size={22} />
+                                    ) : (
+                                        <LuCircle size={22} />
+                                    )}
+                                    {option}
+                                </AnswerOption>
+                            );
+                        })}
                     </OptionsGroup>
                 )}
 
@@ -56,7 +88,6 @@ const QuestionCard = ({ question }) => {
                         aria-label="Your answer"
                         placeholder="Type your answer..."
                     />
-
                     <QuestionButton>
                         <LuCheck size={20} />
                         Check Answer
@@ -88,7 +119,6 @@ const QuestionCard = ({ question }) => {
                     )}
                 </OptionsGroup>
             )}
-
         </Card>
     );
 }

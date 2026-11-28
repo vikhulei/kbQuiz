@@ -1,23 +1,24 @@
 import {
-  ProgressSectionWrapper,
-  ProgressRow,
-  QuestionCounter,
-  ShuffleButton,
-  ScoreGroup,
-  ScoreItem,
-  ProgressPercentage,
-  ProgressTrack,
-  ProgressFill
+    ProgressSectionWrapper,
+    ProgressRow,
+    QuestionCounter,
+    ShuffleButton,
+    ScoreGroup,
+    ScoreItem,
+    ProgressPercentage,
+    ProgressTrack,
+    ProgressFill
 } from "./ProgressSection.styles";
 
 import {
-  LuShuffle,
-  LuCircleCheck,
-  LuCircleX
+    LuShuffle,
+    LuListOrdered,
+    LuCircleCheck,
+    LuCircleX
 } from "react-icons/lu";
 
 
-const ProgressSection = () => {
+const ProgressSection = ({ isShuffled, onShuffleToggle }) => {
     return (
         <ProgressSectionWrapper>
 
@@ -25,10 +26,22 @@ const ProgressSection = () => {
                 <QuestionCounter>
                     Question 3 of 20
                 </QuestionCounter>
-
-                <ShuffleButton>
-                    <LuShuffle size={16} />
-                    Shuffled
+                
+                <ShuffleButton
+                    onClick={onShuffleToggle}
+                    aria-pressed={isShuffled}
+                >
+                    {isShuffled ? (
+                        <>
+                            <LuShuffle size={16} />
+                            Shuffled
+                        </>
+                    ) : (
+                        <>
+                            <LuListOrdered size={16} />
+                            Sequential
+                        </>
+                    )}
                 </ShuffleButton>
             </ProgressRow>
 

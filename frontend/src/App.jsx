@@ -281,14 +281,6 @@ function App() {
           />
         )}
 
-        <p>Review Queue: {reviewCount}</p>
-
-        <p>
-          Review IDs: {
-            reviewQueue.map(question => question.id).join(", ")
-          }
-        </p>
-
         {isQuizComplete ? (
           <>
             <ResultsCard

@@ -26,6 +26,119 @@ const GlobalStyles = createGlobalStyle`
 
         /* Layout */
         --app-width: 430px;
+
+/* Typography */
+
+--font-size-xs: 12px;
+--font-size-sm: 13px;
+--font-size-base: 14px;
+--font-size-md: 16px;
+--font-size-lg: 19px;
+--font-size-xl: 22px;
+--font-size-2xl: 28px;
+
+/* Line Heights */
+
+--line-height-tight: 1.2;
+--line-height-normal: 1.35;
+--line-height-relaxed: 1.5;
+
+/* Spacing */
+
+--space-xs: 4px;
+--space-sm: 8px;
+--space-md: 12px;
+--space-lg: 16px;
+--space-xl: 20px;
+--space-2xl: 24px;
+
+/* Component Dimensions */
+
+--app-padding: 16px;
+--section-gap: 10px;
+
+--card-padding: 16px;
+--card-gap: 12px;
+
+--button-height: 46px;
+--option-height: 46px;
+--option-gap: 8px;
+
+/* Border Radius */
+
+--radius-sm: 6px;
+--radius-md: 10px;
+--radius-lg: 14px;
+--radius-xl: 16px;
+
+:root {
+
+    /* Colours */
+
+    --color-page: #0D161C;
+    --color-app: #14212A;
+    --color-card: #1E303A;
+    --color-surface: #263B46;
+    --color-text: #F5F8FA;
+    --color-text-secondary: #A6BAC5;
+    --color-primary: #22DDE5;
+    --color-success: #64D879;
+    --color-error: #FF7777;
+    --color-border: #405762;
+
+
+    /* Typography */
+
+    --font-family: "Inter", Arial, sans-serif;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-base: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 19px;
+    --font-size-xl: 22px;
+    --font-size-2xl: 28px;
+
+
+    /* Line Heights */
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.35;
+    --line-height-relaxed: 1.5;
+
+
+    /* Spacing */
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+
+
+    /* Component Dimensions */
+
+    --app-width: 430px;
+    --app-padding: 16px;
+    --section-gap: 10px;
+
+    --card-padding: 16px;
+    --card-gap: 12px;
+
+    --button-height: 46px;
+    --option-height: 46px;
+    --option-gap: 8px;
+
+
+    /* Border Radius */
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 16px;
+}
+
     }
 
     *,

@@ -15,12 +15,12 @@ const HeaderSection = () => {
     return (
         <Header>
             <Brand>
-                <LuGraduationCap size={36} />
+                <LuGraduationCap size={28} />
                 <AppTitle>Quick Quiz</AppTitle>
             </Brand>
 
             <SettingsButton aria-label="Settings">
-                <LuSettings size={26} />
+                <LuSettings size={22} />
             </SettingsButton>
         </Header>
     )

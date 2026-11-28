@@ -4,13 +4,14 @@ export const Header = styled.header`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 4px;
+
+    padding: var(--space-xs) 0;
 `;
 
 export const Brand = styled.div`
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-sm);
 
     svg {
         color: var(--color-primary);
@@ -18,9 +19,9 @@ export const Brand = styled.div`
 `;
 
 export const AppTitle = styled.h1`
-    font-size: 24px;
+    font-size: var(--font-size-lg);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: var(--line-height-tight);
 `;
 
 export const SettingsButton = styled.button`
@@ -30,7 +31,7 @@ export const SettingsButton = styled.button`
 
     width: 44px;
     height: 44px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
 
     transition: background-color 0.2s;
 

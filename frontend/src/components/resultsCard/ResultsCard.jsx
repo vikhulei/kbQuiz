@@ -22,7 +22,12 @@ import {
     ReviewDetails,
     ReviewTitle,
     ReviewDescription,
-    ReviewCount
+    ReviewCount,
+    ReviewSuccess,
+    OriginalResults,
+    OriginalResultsTitle,
+    OriginalResultsRow,
+    OriginalResultsValue
 } from "./ResultsCard.styles";
 
 const ResultsCard = ({
@@ -30,13 +35,24 @@ const ResultsCard = ({
     correctCount,
     incorrectCount,
     accuracy,
-    reviewCount = 0
+    reviewCount = 0,
+    isReviewMode = false,
+    originalResults = null
 }) => {
 
     const getResultsMessage = () => {
 
+        if (isReviewMode) {
+
+            if (reviewCount === 0) {
+                return "Well done! You've successfully cleared your review queue.";
+            }
+
+            return "Keep practising the remaining questions until you get them right.";
+        }
+
         if (accuracy === 100) {
-            return "Excellent! You've mastered this set of questions.";
+            return "Excellent! You've answered every question correctly.";
         }
 
         if (accuracy >= 80) {
@@ -57,11 +73,16 @@ const ResultsCard = ({
                 <LuTrophy size={44} />
 
                 <ResultsTitle>
-                    Quiz Complete!
+                    {isReviewMode
+                        ? "Review Complete!"
+                        : "Quiz Complete!"}
                 </ResultsTitle>
 
                 <ResultsDescription>
-                    You've answered all {totalQuestions} questions.
+                    {isReviewMode
+                        ? `You've reviewed ${totalQuestions} ${totalQuestions === 1 ? "question" : "questions"
+                        }.`
+                        : `You've answered all ${totalQuestions} questions.`}
                 </ResultsDescription>
             </ResultsHeader>
 
@@ -71,7 +92,9 @@ const ResultsCard = ({
                         {accuracy}%
                     </AccuracyValue>
 
-                    <StatLabel>Accuracy</StatLabel>
+                    <StatLabel>
+                        {isReviewMode ? "Review Accuracy" : "Accuracy"}
+                    </StatLabel>
                 </AccuracyContent>
             </AccuracyCircle>
 
@@ -113,6 +136,54 @@ const ResultsCard = ({
                     </ReviewCount>
                 </ReviewSummary>
             )}
+
+            {isReviewMode && reviewCount === 0 && (
+                <ReviewSuccess>
+
+                    <LuCircleCheck size={24} />
+
+                    All review questions answered correctly!
+
+                </ReviewSuccess>
+            )}
+
+            {isReviewMode && originalResults && (
+    <OriginalResults>
+
+        <OriginalResultsTitle>
+            Original Quiz Results
+        </OriginalResultsTitle>
+
+        <OriginalResultsRow>
+            <span>Total Questions</span>
+            <OriginalResultsValue>
+                {originalResults.totalQuestions}
+            </OriginalResultsValue>
+        </OriginalResultsRow>
+
+        <OriginalResultsRow>
+            <span>Correct Answers</span>
+            <OriginalResultsValue>
+                {originalResults.correctCount}
+            </OriginalResultsValue>
+        </OriginalResultsRow>
+
+        <OriginalResultsRow>
+            <span>Incorrect Answers</span>
+            <OriginalResultsValue>
+                {originalResults.incorrectCount}
+            </OriginalResultsValue>
+        </OriginalResultsRow>
+
+        <OriginalResultsRow>
+            <span>Accuracy</span>
+            <OriginalResultsValue>
+                {originalResults.accuracy}%
+            </OriginalResultsValue>
+        </OriginalResultsRow>
+
+    </OriginalResults>
+)}
 
         </Card>
     );

@@ -16,7 +16,8 @@ function FeedbackCard({
     isCorrect,
     correctAnswer,
     explanation,
-    addedToReview = false
+    addedToReview = false,
+    isReviewMode = false
 }) {
 
     if (isCorrect == null) return null;
@@ -49,7 +50,9 @@ function FeedbackCard({
             {!isCorrect && addedToReview && (
                 <ReviewNotice>
                     <LuRefreshCw size={16} />
-                    Added to review queue
+                    {isReviewMode
+                        ? "Remains in review queue"
+                        : "Added to review queue"}
                 </ReviewNotice>
             )}
 

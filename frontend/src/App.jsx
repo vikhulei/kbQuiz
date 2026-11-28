@@ -71,6 +71,7 @@ function App() {
   const [isQuizComplete, setIsQuizComplete] = useState(false);
   const [reviewQueue, setReviewQueue] = useState([]);
   const [isReviewMode, setIsReviewMode] = useState(false);
+  const [originalResults, setOriginalResults] = useState(null);
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
@@ -177,6 +178,7 @@ function App() {
     resetSessionState();
     setReviewQueue([]);
     setIsReviewMode(false);
+    setOriginalResults(null);
   };
 
   const handleRevealAnswer = () => {
@@ -195,6 +197,14 @@ function App() {
   const handleNextQuestion = () => {
     if (!isAnswered || !currentQuestion) return;
     if (isLastQuestion) {
+      if (!isReviewMode) {
+        setOriginalResults({
+          totalQuestions,
+          correctCount,
+          incorrectCount,
+          accuracy
+        });
+      }
       setIsQuizComplete(true);
       return;
     }
@@ -203,9 +213,21 @@ function App() {
   };
 
   const handleRestartQuiz = () => {
+
+    if (isQuizComplete && reviewQueue.length > 0) {
+
+      const confirmed = window.confirm(
+        "Restarting will clear your review queue. " +
+        "Are you sure you want to restart?"
+      );
+
+      if (!confirmed) return;
+    }
+
     setQuestions(
       prepareQuestions(selectedCategory, isShuffled)
     );
+
     resetQuizState();
   };
 
@@ -223,6 +245,18 @@ function App() {
   };
 
   const handleExitReview = () => {
+
+    if (reviewQueue.length > 0) {
+
+      const confirmed = window.confirm(
+        "You still have questions requiring review. " +
+        "Exiting will clear your review queue. " +
+        "Are you sure you want to exit?"
+      );
+
+      if (!confirmed) return;
+    }
+
     handleRestartQuiz();
   };
 
@@ -247,13 +281,13 @@ function App() {
           />
         )}
 
-<p>Review Queue: {reviewCount}</p>
+        <p>Review Queue: {reviewCount}</p>
 
-<p>
-    Review IDs: {
-        reviewQueue.map(question => question.id).join(", ")
-    }
-</p>
+        <p>
+          Review IDs: {
+            reviewQueue.map(question => question.id).join(", ")
+          }
+        </p>
 
         {isQuizComplete ? (
           <>
@@ -263,11 +297,17 @@ function App() {
               incorrectCount={incorrectCount}
               accuracy={accuracy}
               reviewCount={reviewCount}
+              isReviewMode={isReviewMode}
+              originalResults={originalResults}
             />
 
             {reviewCount > 0 && (
               <ActionButton
-                label="Review Incorrect Answers"
+                label={
+                  isReviewMode
+                    ? "Continue Review"
+                    : "Review Incorrect Answers"
+                }
                 onClick={handleStartReview}
               />
             )}
@@ -284,6 +324,8 @@ function App() {
             />
           </>
         ) : (
+
+
           <>
             <ProgressSection
               currentIndex={currentIndex}
@@ -320,6 +362,7 @@ function App() {
               }
               explanation={currentQuestion?.explanation}
               addedToReview={isInReviewQueue}
+              isReviewMode={isReviewMode}
             />
 
             <ActionButton

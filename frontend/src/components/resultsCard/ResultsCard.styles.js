@@ -156,3 +156,55 @@ export const ReviewCount = styled.span`
     font-weight: 700;
     color: var(--color-primary);
 `;
+
+export const ReviewSuccess = styled.div`
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px;
+
+    background-color: #203D32;
+    border: 1px solid var(--color-success);
+    border-radius: 10px;
+
+    color: var(--color-success);
+
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+
+    svg {
+        flex-shrink: 0;
+    }
+`;
+
+export const OriginalResults = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-border);
+`;
+
+export const OriginalResultsTitle = styled.h3`
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+`;
+
+export const OriginalResultsRow = styled.div`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 14px;
+`;
+
+export const OriginalResultsValue = styled.span`
+    font-weight: 600;
+`;

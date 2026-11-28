@@ -158,3 +158,46 @@ export const RevealedAnswer = styled.div`
     font-size: 16px;
     line-height: 1.6;
 `;
+
+export const AssessmentGroup = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+`;
+
+export const AssessmentButton = styled.button`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 76px;
+    padding: 12px 8px;
+
+    border: 1px solid currentColor;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: ${({ $correct }) =>
+        $correct
+            ? "var(--color-success)"
+            : "var(--color-error)"};
+
+    background-color: ${({ $selected, $correct }) =>
+        $selected
+            ? ($correct ? "#203D32" : "#422E35")
+            : "transparent"};
+
+    transition: background-color 0.2s;
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-surface);
+    }
+
+    &:disabled {
+        cursor: default;
+    }
+`;

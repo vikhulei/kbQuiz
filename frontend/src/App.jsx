@@ -52,12 +52,15 @@ const normalizeAnswer = (answer) => {
 function App() {
 
   const [questions, setQuestions] = useState(allQuestions)
-  const [currentIndex, setCurrentIndex] = useState(2)
+  const [currentIndex, setCurrentIndex] = useState(0)
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isShuffled, setIsShuffled] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isCorrect, setIsCorrect] = useState(null);
   const [writtenAnswer, setWrittenAnswer] = useState("");
+  const [revealed, setRevealed] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [incorrectCount, setIncorrectCount] = useState(0);
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
@@ -66,15 +69,30 @@ function App() {
   const correctAnswer = currentQuestion?.type === "written"
     ? currentQuestion.answers.join(" / ")
     : currentQuestion?.answer;
+  const answeredCount = correctCount + incorrectCount;
+  const progress = totalQuestions > 0
+    ? Math.round((answeredCount / totalQuestions) * 100)
+    : 0;
+  const isLastQuestion = currentIndex === totalQuestions - 1;
+
 
   // 5. Event handlers and quiz logic
+  const evaluateAnswer = (correct) => {
+    if (isAnswered || !currentQuestion) return;
+    setIsCorrect(correct);
+    if (correct) {
+      setCorrectCount(prev => prev + 1);
+    } else {
+      setIncorrectCount(prev => prev + 1);
+    }
+  };
+
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
     setQuestions(
       prepareQuestions(category, isShuffled)
     );
-    setCurrentIndex(0);
-    resetAnswerState();
+    resetQuizState();
   };
 
   const handleShuffleToggle = () => {
@@ -83,14 +101,13 @@ function App() {
     setQuestions(
       prepareQuestions(selectedCategory, newShuffleMode)
     );
-    setCurrentIndex(0);
-    resetAnswerState();
+    resetQuizState();
   };
 
   const handleAnswerSelect = (answer) => {
     if (isAnswered || !currentQuestion) return;
     setSelectedAnswer(answer);
-    setIsCorrect(
+    evaluateAnswer(
       answer === currentQuestion.answer
     );
   };
@@ -104,13 +121,41 @@ function App() {
       answer => normalizeAnswer(answer) === normalizedInput
     );
     setSelectedAnswer(writtenAnswer);
-    setIsCorrect(correct);
+    evaluateAnswer(correct);
   };
 
   const resetAnswerState = () => {
     setSelectedAnswer(null);
     setIsCorrect(null);
     setWrittenAnswer("");
+    setRevealed(false);
+  };
+
+  const resetQuizState = () => {
+    setCurrentIndex(0);
+    setCorrectCount(0);
+    setIncorrectCount(0);
+    resetAnswerState();
+  };
+
+  const handleRevealAnswer = () => {
+    if (isAnswered || !currentQuestion) return;
+    if (currentQuestion.type !== "flashcard") return;
+    setRevealed(true);
+  };
+
+  const handleFlashcardAssessment = (correct) => {
+    if (isAnswered || !currentQuestion) return;
+    if (currentQuestion.type !== "flashcard") return;
+    if (!revealed) return;
+    evaluateAnswer(correct);
+  };
+
+  const handleNextQuestion = () => {
+    if (!isAnswered || !currentQuestion) return;
+    if (isLastQuestion) return;
+    setCurrentIndex(prev => prev + 1);
+    resetAnswerState();
   };
 
   // 6. Effects
@@ -127,6 +172,11 @@ function App() {
           onCategoryChange={handleCategoryChange}
         />
         <ProgressSection
+          currentIndex={currentIndex}
+          totalQuestions={totalQuestions}
+          correctCount={correctCount}
+          incorrectCount={incorrectCount}
+          progress={progress}
           isShuffled={isShuffled}
           onShuffleToggle={handleShuffleToggle}
         />
@@ -139,17 +189,25 @@ function App() {
           writtenAnswer={writtenAnswer}
           onWrittenAnswerChange={setWrittenAnswer}
           onWrittenSubmit={handleWrittenSubmit}
+          revealed={revealed}
+          isCorrect={isCorrect}
+          onRevealAnswer={handleRevealAnswer}
+          onFlashcardAssessment={handleFlashcardAssessment}
         />
         <FeedbackCard
           isCorrect={isCorrect}
-          correctAnswer={correctAnswer}
+          correctAnswer={
+            currentQuestion?.type === "flashcard"
+              ? null
+              : correctAnswer
+          }
           explanation={currentQuestion?.explanation}
           addedToReview={false}
         />
         <ActionButton
-          label="Next Question"
+          label={isLastQuestion ? "Finish Quiz" : "Next Question"}
           disabled={!isAnswered}
-          onClick={() => console.log("Next question")}
+          onClick={handleNextQuestion}
         />
 
       </QuizContainer>

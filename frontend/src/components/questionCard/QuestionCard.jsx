@@ -1,11 +1,12 @@
-import { useState } from "react";
+// import { useState } from "react";
 
 import {
     LuCircle,
     LuCircleCheck,
     LuCircleX,
     LuEye,
-    LuCheck
+    LuCheck,
+    LuRefreshCw
 } from "react-icons/lu";
 
 import {
@@ -17,7 +18,9 @@ import {
     AnswerInput,
     QuestionHint,
     QuestionButton,
-    RevealedAnswer
+    RevealedAnswer,
+    AssessmentGroup,
+    AssessmentButton
 } from "./QuestionCard.styles";
 
 
@@ -28,10 +31,14 @@ const QuestionCard = ({
     onAnswerSelect,
     writtenAnswer,
     onWrittenAnswerChange,
-    onWrittenSubmit
+    onWrittenSubmit,
+    revealed,
+    isCorrect,
+    onRevealAnswer,
+    onFlashcardAssessment
 }) => {
 
-    const [revealed, setRevealed] = useState(false);
+    // const [revealed, setRevealed] = useState(false);
 
     if (!question) return null;
 
@@ -118,6 +125,7 @@ const QuestionCard = ({
             {/* Flashcard */}
             {question.type === "flashcard" && (
                 <OptionsGroup>
+
                     {!revealed ? (
                         <>
                             <QuestionHint>
@@ -126,16 +134,44 @@ const QuestionCard = ({
                             </QuestionHint>
 
                             <QuestionButton
-                                onClick={() => setRevealed(true)}
+                                type="button"
+                                onClick={onRevealAnswer}
                             >
                                 <LuEye size={20} />
                                 Reveal Answer
                             </QuestionButton>
                         </>
                     ) : (
-                        <RevealedAnswer>
-                            {question.answer}
-                        </RevealedAnswer>
+                        <>
+                            <RevealedAnswer>
+                                {question.answer}
+                            </RevealedAnswer>
+                            <QuestionHint>
+                                How well did you know the answer?
+                            </QuestionHint>
+                            <AssessmentGroup>
+                                <AssessmentButton
+                                    type="button"
+                                    $correct={false}
+                                    $selected={isCorrect === false}
+                                    disabled={isAnswered}
+                                    onClick={() => onFlashcardAssessment(false)}
+                                >
+                                    <LuRefreshCw size={22} />
+                                    Need to Review
+                                </AssessmentButton>
+                                <AssessmentButton
+                                    type="button"
+                                    $correct={true}
+                                    $selected={isCorrect === true}
+                                    disabled={isAnswered}
+                                    onClick={() => onFlashcardAssessment(true)}
+                                >
+                                    <LuCircleCheck size={22} />
+                                    I Knew It
+                                </AssessmentButton>
+                            </AssessmentGroup>
+                        </>
                     )}
                 </OptionsGroup>
             )}

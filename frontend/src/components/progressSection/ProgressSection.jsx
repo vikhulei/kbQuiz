@@ -1,4 +1,11 @@
 import {
+    LuShuffle,
+    LuListOrdered,
+    LuCircleCheck,
+    LuCircleX
+} from "react-icons/lu";
+
+import {
     ProgressSectionWrapper,
     ProgressRow,
     QuestionCounter,
@@ -10,23 +17,27 @@ import {
     ProgressFill
 } from "./ProgressSection.styles";
 
-import {
-    LuShuffle,
-    LuListOrdered,
-    LuCircleCheck,
-    LuCircleX
-} from "react-icons/lu";
+const ProgressSection = ({
+    currentIndex,
+    totalQuestions,
+    correctCount,
+    incorrectCount,
+    progress,
+    isShuffled,
+    onShuffleToggle
+}) => {
 
-
-const ProgressSection = ({ isShuffled, onShuffleToggle }) => {
     return (
         <ProgressSectionWrapper>
 
             <ProgressRow>
+
                 <QuestionCounter>
-                    Question 3 of 20
+                    Question {totalQuestions > 0
+                        ? currentIndex + 1
+                        : 0} of {totalQuestions}
                 </QuestionCounter>
-                
+
                 <ShuffleButton
                     onClick={onShuffleToggle}
                     aria-pressed={isShuffled}
@@ -43,32 +54,43 @@ const ProgressSection = ({ isShuffled, onShuffleToggle }) => {
                         </>
                     )}
                 </ShuffleButton>
+
             </ProgressRow>
 
             <ProgressRow>
+
                 <ScoreGroup>
+
                     <ScoreItem $correct={true}>
                         <LuCircleCheck size={18} />
-                        2 Correct
+                        {correctCount} Correct
                     </ScoreItem>
 
                     <ScoreItem $correct={false}>
                         <LuCircleX size={18} />
-                        1 Incorrect
+                        {incorrectCount} Incorrect
                     </ScoreItem>
+
                 </ScoreGroup>
 
                 <ProgressPercentage>
-                    15%
+                    {progress}%
                 </ProgressPercentage>
+
             </ProgressRow>
 
-            <ProgressTrack>
-                <ProgressFill $progress={15} />
+            <ProgressTrack
+                role="progressbar"
+                aria-label="Quiz progress"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress}
+            >
+                <ProgressFill $progress={progress} />
             </ProgressTrack>
 
         </ProgressSectionWrapper>
-    )
-}
+    );
+};
 
-export default ProgressSection
+export default ProgressSection;

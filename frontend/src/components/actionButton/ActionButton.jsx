@@ -1,12 +1,14 @@
 import { LuArrowRight } from "react-icons/lu";
 
-import { Button } from "./actionButton.styles";
+import { Button } from "./ActionButton.styles";
 
-function ActionButton({
+const ActionButton = ({
     label = "Next Question",
     onClick,
-    disabled = false
-}) {
+    disabled = false,
+    icon: Icon = LuArrowRight
+}) => {
+
     return (
         <Button
             type="button"
@@ -14,9 +16,9 @@ function ActionButton({
             disabled={disabled}
         >
             {label}
-            <LuArrowRight size={22} />
+            <Icon size={22} />
         </Button>
     );
-}
+};
 
 export default ActionButton;

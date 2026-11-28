@@ -11,7 +11,10 @@ import ProgressSection from "./components/progressSection/ProgressSection";
 import QuestionCard from "./components/questionCard/QuestionCard";
 import FeedbackCard from "./components/feedbackCard/FeedbackCard";
 import ActionButton from "./components/actionButton/actionButton";
+import ResultsCard from "./components/resultsCard/ResultsCard";
 import { allQuestions, categories } from "./data";
+
+import { LuRefreshCw } from "react-icons/lu";
 
 
 //Fisher–Yates shuffle algorithm. It provides an unbiased random ordering
@@ -61,6 +64,7 @@ function App() {
   const [revealed, setRevealed] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
+  const [isQuizComplete, setIsQuizComplete] = useState(false);
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
@@ -74,6 +78,9 @@ function App() {
     ? Math.round((answeredCount / totalQuestions) * 100)
     : 0;
   const isLastQuestion = currentIndex === totalQuestions - 1;
+  const accuracy = answeredCount > 0
+    ? Math.round((correctCount / answeredCount) * 100)
+    : 0;
 
 
   // 5. Event handlers and quiz logic
@@ -135,6 +142,7 @@ function App() {
     setCurrentIndex(0);
     setCorrectCount(0);
     setIncorrectCount(0);
+    setIsQuizComplete(false);
     resetAnswerState();
   };
 
@@ -153,9 +161,19 @@ function App() {
 
   const handleNextQuestion = () => {
     if (!isAnswered || !currentQuestion) return;
-    if (isLastQuestion) return;
+    if (isLastQuestion) {
+      setIsQuizComplete(true);
+      return;
+    }
     setCurrentIndex(prev => prev + 1);
     resetAnswerState();
+  };
+
+  const handleRestartQuiz = () => {
+    setQuestions(
+      prepareQuestions(selectedCategory, isShuffled)
+    );
+    resetQuizState();
   };
 
   // 6. Effects
@@ -171,44 +189,68 @@ function App() {
           selectedCategory={selectedCategory}
           onCategoryChange={handleCategoryChange}
         />
-        <ProgressSection
-          currentIndex={currentIndex}
-          totalQuestions={totalQuestions}
-          correctCount={correctCount}
-          incorrectCount={incorrectCount}
-          progress={progress}
-          isShuffled={isShuffled}
-          onShuffleToggle={handleShuffleToggle}
-        />
-        <QuestionCard
-          key={currentQuestion?.id}
-          question={currentQuestion}
-          selectedAnswer={selectedAnswer}
-          isAnswered={isAnswered}
-          onAnswerSelect={handleAnswerSelect}
-          writtenAnswer={writtenAnswer}
-          onWrittenAnswerChange={setWrittenAnswer}
-          onWrittenSubmit={handleWrittenSubmit}
-          revealed={revealed}
-          isCorrect={isCorrect}
-          onRevealAnswer={handleRevealAnswer}
-          onFlashcardAssessment={handleFlashcardAssessment}
-        />
-        <FeedbackCard
-          isCorrect={isCorrect}
-          correctAnswer={
-            currentQuestion?.type === "flashcard"
-              ? null
-              : correctAnswer
-          }
-          explanation={currentQuestion?.explanation}
-          addedToReview={false}
-        />
-        <ActionButton
-          label={isLastQuestion ? "Finish Quiz" : "Next Question"}
-          disabled={!isAnswered}
-          onClick={handleNextQuestion}
-        />
+        {isQuizComplete ? (
+          <>
+            <ResultsCard
+              totalQuestions={totalQuestions}
+              correctCount={correctCount}
+              incorrectCount={incorrectCount}
+              accuracy={accuracy}
+            />
+
+            <ActionButton
+              label="Restart Quiz"
+              icon={LuRefreshCw}
+              onClick={handleRestartQuiz}
+            />
+          </>
+        ) : (
+          <>
+            <ProgressSection
+              currentIndex={currentIndex}
+              totalQuestions={totalQuestions}
+              correctCount={correctCount}
+              incorrectCount={incorrectCount}
+              progress={progress}
+              isShuffled={isShuffled}
+              onShuffleToggle={handleShuffleToggle}
+            />
+
+            <QuestionCard
+              key={currentQuestion?.id}
+              question={currentQuestion}
+              selectedAnswer={selectedAnswer}
+              isAnswered={isAnswered}
+              onAnswerSelect={handleAnswerSelect}
+              writtenAnswer={writtenAnswer}
+              onWrittenAnswerChange={setWrittenAnswer}
+              onWrittenSubmit={handleWrittenSubmit}
+              revealed={revealed}
+              isCorrect={isCorrect}
+              onRevealAnswer={handleRevealAnswer}
+              onFlashcardAssessment={handleFlashcardAssessment}
+            />
+
+            <FeedbackCard
+              isCorrect={isCorrect}
+              correctAnswer={
+                currentQuestion?.type === "flashcard"
+                  ? null
+                  : correctAnswer
+              }
+              explanation={currentQuestion?.explanation}
+              addedToReview={false}
+            />
+
+            <ActionButton
+              label={isLastQuestion
+                ? "Finish Quiz"
+                : "Next Question"}
+              disabled={!isAnswered}
+              onClick={handleNextQuestion}
+            />
+          </>
+        )}
 
       </QuizContainer>
     </>

@@ -101,11 +101,20 @@ function App() {
     });
   };
 
+  const removeFromReviewQueue = (questionId) => {
+    setReviewQueue(prev =>
+      prev.filter(question => question.id !== questionId)
+    );
+  };
+
   const evaluateAnswer = (correct) => {
     if (isAnswered || !currentQuestion) return;
     setIsCorrect(correct);
     if (correct) {
       setCorrectCount(prev => prev + 1);
+      if (isReviewMode) {
+        removeFromReviewQueue(currentQuestion.id);
+      }
     } else {
       setIncorrectCount(prev => prev + 1);
       addToReviewQueue(currentQuestion);
@@ -238,13 +247,13 @@ function App() {
           />
         )}
 
-        <p>Review Queue: {reviewCount}</p>
+<p>Review Queue: {reviewCount}</p>
 
-        {/* <p>
-          Review IDs: {
-            reviewQueue.map(question => question.id).join(", ")
-          }
-        </p> */}
+<p>
+    Review IDs: {
+        reviewQueue.map(question => question.id).join(", ")
+    }
+</p>
 
         {isQuizComplete ? (
           <>

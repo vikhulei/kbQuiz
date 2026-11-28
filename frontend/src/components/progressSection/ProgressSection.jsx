@@ -2,7 +2,8 @@ import {
     LuShuffle,
     LuListOrdered,
     LuCircleCheck,
-    LuCircleX
+    LuCircleX,
+    LuRefreshCw
 } from "react-icons/lu";
 
 import {
@@ -14,7 +15,8 @@ import {
     ScoreItem,
     ProgressPercentage,
     ProgressTrack,
-    ProgressFill
+    ProgressFill,
+    ReviewIndicator
 } from "./ProgressSection.styles";
 
 const ProgressSection = ({
@@ -24,7 +26,8 @@ const ProgressSection = ({
     incorrectCount,
     progress,
     isShuffled,
-    onShuffleToggle
+    onShuffleToggle,
+    isReviewMode = false
 }) => {
 
     return (
@@ -38,22 +41,29 @@ const ProgressSection = ({
                         : 0} of {totalQuestions}
                 </QuestionCounter>
 
-                <ShuffleButton
-                    onClick={onShuffleToggle}
-                    aria-pressed={isShuffled}
-                >
-                    {isShuffled ? (
-                        <>
-                            <LuShuffle size={16} />
-                            Shuffled
-                        </>
-                    ) : (
-                        <>
-                            <LuListOrdered size={16} />
-                            Sequential
-                        </>
-                    )}
-                </ShuffleButton>
+                {isReviewMode ? (
+                    <ReviewIndicator>
+                        <LuRefreshCw size={16} />
+                        Review Session
+                    </ReviewIndicator>
+                ) : (
+                    <ShuffleButton
+                        onClick={onShuffleToggle}
+                        aria-pressed={isShuffled}
+                    >
+                        {isShuffled ? (
+                            <>
+                                <LuShuffle size={16} />
+                                Shuffled
+                            </>
+                        ) : (
+                            <>
+                                <LuListOrdered size={16} />
+                                Sequential
+                            </>
+                        )}
+                    </ShuffleButton>
+                )}
 
             </ProgressRow>
 

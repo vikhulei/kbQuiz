@@ -7,25 +7,30 @@ export const Button = styled.button`
     gap: 12px;
 
     width: 100%;
-    min-height: 56px;
-    padding: 16px;
+    min-height: 54px;
+    padding: 14px 16px;
 
-    background-color: var(--color-primary);
-    color: var(--color-page);
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
 
-    border-radius: 12px;
+    background-color: ${({ $variant }) =>
+        $variant === "secondary"
+            ? "transparent"
+            : "var(--color-primary)"};
+
+    color: ${({ $variant }) =>
+        $variant === "secondary"
+            ? "var(--color-primary)"
+            : "var(--color-page)"};
 
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
 
-    transition: background-color 0.2s, opacity 0.2s;
+    cursor: pointer;
+    transition: opacity 0.2s;
 
     &:hover:not(:disabled) {
-        background-color: #50E5EB;
-    }
-
-    &:active:not(:disabled) {
-        transform: scale(0.98);
+        opacity: 0.85;
     }
 
     &:disabled {

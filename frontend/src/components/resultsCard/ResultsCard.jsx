@@ -1,7 +1,8 @@
 import {
     LuTrophy,
     LuCircleCheck,
-    LuCircleX
+    LuCircleX,
+    LuLayers
 } from "react-icons/lu";
 
 import {
@@ -16,14 +17,20 @@ import {
     StatCard,
     StatValue,
     StatLabel,
-    ResultsMessage
+    ResultsMessage,
+    ReviewSummary,
+    ReviewDetails,
+    ReviewTitle,
+    ReviewDescription,
+    ReviewCount
 } from "./ResultsCard.styles";
 
 const ResultsCard = ({
     totalQuestions,
     correctCount,
     incorrectCount,
-    accuracy
+    accuracy,
+    reviewCount = 0
 }) => {
 
     const getResultsMessage = () => {
@@ -87,6 +94,25 @@ const ResultsCard = ({
             <ResultsMessage>
                 {getResultsMessage()}
             </ResultsMessage>
+
+            {reviewCount > 0 && (
+                <ReviewSummary>
+                    <LuLayers size={24} />
+                    <ReviewDetails>
+                        <ReviewTitle>
+                            Review Queue
+                        </ReviewTitle>
+                        <ReviewDescription>
+                            {reviewCount === 1
+                                ? "1 question requires review"
+                                : `${reviewCount} questions require review`}
+                        </ReviewDescription>
+                    </ReviewDetails>
+                    <ReviewCount>
+                        {reviewCount}
+                    </ReviewCount>
+                </ReviewSummary>
+            )}
 
         </Card>
     );

@@ -12,9 +12,13 @@ import QuestionCard from "./components/questionCard/QuestionCard";
 import FeedbackCard from "./components/feedbackCard/FeedbackCard";
 import ActionButton from "./components/actionButton/actionButton";
 import ResultsCard from "./components/resultsCard/ResultsCard";
+import ReviewModeBanner from "./components/reviewModeBanner/ReviewModeBanner";
 import { allQuestions, categories } from "./data";
 
-import { LuRefreshCw } from "react-icons/lu";
+import {
+  LuRefreshCw,
+  LuLogOut
+} from "react-icons/lu";
 
 
 //Fisher–Yates shuffle algorithm. It provides an unbiased random ordering
@@ -65,6 +69,8 @@ function App() {
   const [correctCount, setCorrectCount] = useState(0);
   const [incorrectCount, setIncorrectCount] = useState(0);
   const [isQuizComplete, setIsQuizComplete] = useState(false);
+  const [reviewQueue, setReviewQueue] = useState([]);
+  const [isReviewMode, setIsReviewMode] = useState(false);
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
@@ -84,6 +90,17 @@ function App() {
 
 
   // 5. Event handlers and quiz logic
+
+  const addToReviewQueue = (question) => {
+    setReviewQueue(prev => {
+      const alreadyExists = prev.some(
+        item => item.id === question.id
+      );
+      if (alreadyExists) return prev;
+      return [...prev, question];
+    });
+  };
+
   const evaluateAnswer = (correct) => {
     if (isAnswered || !currentQuestion) return;
     setIsCorrect(correct);
@@ -91,6 +108,7 @@ function App() {
       setCorrectCount(prev => prev + 1);
     } else {
       setIncorrectCount(prev => prev + 1);
+      addToReviewQueue(currentQuestion);
     }
   };
 
@@ -138,12 +156,18 @@ function App() {
     setRevealed(false);
   };
 
-  const resetQuizState = () => {
+  const resetSessionState = () => {
     setCurrentIndex(0);
     setCorrectCount(0);
     setIncorrectCount(0);
     setIsQuizComplete(false);
     resetAnswerState();
+  };
+
+  const resetQuizState = () => {
+    resetSessionState();
+    setReviewQueue([]);
+    setIsReviewMode(false);
   };
 
   const handleRevealAnswer = () => {
@@ -176,19 +200,52 @@ function App() {
     resetQuizState();
   };
 
+  const reviewCount = reviewQueue.length;
+
+  const isInReviewQueue = reviewQueue.some(
+    question => question.id === currentQuestion?.id
+  );
+
+  const handleStartReview = () => {
+    if (reviewQueue.length === 0) return;
+    setQuestions([...reviewQueue]);
+    setIsReviewMode(true);
+    resetSessionState();
+  };
+
+  const handleExitReview = () => {
+    handleRestartQuiz();
+  };
+
   // 6. Effects
 
   // 7. Render
   return (
     <>
       <GlobalStyles />
+
       <QuizContainer>
+
         <HeaderSection />
-        <CategorySelector
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onCategoryChange={handleCategoryChange}
-        />
+
+        {isReviewMode ? (
+          <ReviewModeBanner />
+        ) : (
+          <CategorySelector
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategoryChange={handleCategoryChange}
+          />
+        )}
+
+        <p>Review Queue: {reviewCount}</p>
+
+        {/* <p>
+          Review IDs: {
+            reviewQueue.map(question => question.id).join(", ")
+          }
+        </p> */}
+
         {isQuizComplete ? (
           <>
             <ResultsCard
@@ -196,11 +253,24 @@ function App() {
               correctCount={correctCount}
               incorrectCount={incorrectCount}
               accuracy={accuracy}
+              reviewCount={reviewCount}
             />
+
+            {reviewCount > 0 && (
+              <ActionButton
+                label="Review Incorrect Answers"
+                onClick={handleStartReview}
+              />
+            )}
 
             <ActionButton
               label="Restart Quiz"
               icon={LuRefreshCw}
+              variant={
+                reviewCount > 0
+                  ? "secondary"
+                  : "primary"
+              }
               onClick={handleRestartQuiz}
             />
           </>
@@ -214,6 +284,7 @@ function App() {
               progress={progress}
               isShuffled={isShuffled}
               onShuffleToggle={handleShuffleToggle}
+              isReviewMode={isReviewMode}
             />
 
             <QuestionCard
@@ -239,16 +310,30 @@ function App() {
                   : correctAnswer
               }
               explanation={currentQuestion?.explanation}
-              addedToReview={false}
+              addedToReview={isInReviewQueue}
             />
 
             <ActionButton
-              label={isLastQuestion
-                ? "Finish Quiz"
-                : "Next Question"}
+              label={
+                isLastQuestion
+                  ? isReviewMode
+                    ? "Finish Review"
+                    : "Finish Quiz"
+                  : "Next Question"
+              }
               disabled={!isAnswered}
               onClick={handleNextQuestion}
             />
+
+            {isReviewMode && (
+              <ActionButton
+                label="Exit Review"
+                icon={LuLogOut}
+                variant="secondary"
+                onClick={handleExitReview}
+              />
+            )}
+
           </>
         )}
 

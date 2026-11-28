@@ -70,3 +70,14 @@ export const ProgressFill = styled.div`
 
     transition: width 0.3s ease;
 `;
+
+export const ReviewIndicator = styled.span`
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--color-primary);
+`;

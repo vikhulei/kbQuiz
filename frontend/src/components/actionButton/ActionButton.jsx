@@ -6,7 +6,8 @@ const ActionButton = ({
     label = "Next Question",
     onClick,
     disabled = false,
-    icon: Icon = LuArrowRight
+    icon: Icon = LuArrowRight,
+    variant = "primary"
 }) => {
 
     return (
@@ -14,6 +15,7 @@ const ActionButton = ({
             type="button"
             onClick={onClick}
             disabled={disabled}
+            $variant={variant}
         >
             {label}
             <Icon size={22} />

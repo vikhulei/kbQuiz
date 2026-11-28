@@ -7,8 +7,8 @@ export const Button = styled.button`
     gap: 12px;
 
     width: 100%;
-    min-height: 54px;
-    padding: 14px 16px;
+    min-height: 44px;
+    padding: 1px 16px;
 
     border: 1px solid var(--color-primary);
     border-radius: 10px;

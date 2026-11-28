@@ -1,6 +1,6 @@
 import { LuArrowRight } from "react-icons/lu";
 
-import { Button } from "./ActionButton.styles";
+import { Button } from "./ActionBut.styles";
 
 const ActionButton = ({
     label = "Next Question",
@@ -18,7 +18,7 @@ const ActionButton = ({
             $variant={variant}
         >
             {label}
-            <Icon size={22} />
+            <Icon size={28} />
         </Button>
     );
 };

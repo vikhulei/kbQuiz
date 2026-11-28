@@ -23,8 +23,8 @@ export const CategoryIcon = styled.div`
 
 export const CategorySelect = styled.select`
     width: 100%;
-    min-height: 54px;
-    padding: 14px 16px 14px 48px;
+    min-height: 34px;
+    padding-left: 48px;
 
     background-color: transparent;
     color: var(--color-text);

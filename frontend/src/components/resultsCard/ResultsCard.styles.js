@@ -26,7 +26,7 @@ export const ResultsHeader = styled.div`
 `;
 
 export const ResultsTitle = styled.h2`
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 700;
 `;
 
@@ -42,8 +42,8 @@ export const AccuracyCircle = styled.div`
     align-items: center;
     justify-content: center;
 
-    width: 160px;
-    height: 160px;
+    width: 140px;
+    height: 140px;
 
     border-radius: 50%;
 
@@ -54,20 +54,22 @@ export const AccuracyCircle = styled.div`
 `;
 
 export const AccuracyContent = styled.div`
+    position: absolute;
+    inset: 8px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    width: 140px;
-    height: 140px;
+    // width: 140px;
+    // height: 140px;
 
     background-color: var(--color-card);
     border-radius: 50%;
 `;
 
 export const AccuracyValue = styled.span`
-    font-size: 36px;
+    font-size: 28px;
     font-weight: 700;
     line-height: 1.2;
 `;

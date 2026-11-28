@@ -10,7 +10,7 @@ import CategorySelector from "./components/categorySelector/CategorySelector";
 import ProgressSection from "./components/progressSection/ProgressSection";
 import QuestionCard from "./components/questionCard/QuestionCard";
 import FeedbackCard from "./components/feedbackCard/FeedbackCard";
-import ActionButton from "./components/actionButton/actionButton";
+import ActionButton from "./components/actionButton/ActionBut";
 import ResultsCard from "./components/resultsCard/ResultsCard";
 import ReviewModeBanner from "./components/reviewModeBanner/ReviewModeBanner";
 import { allQuestions, categories } from "./data";

@@ -19,7 +19,7 @@ export const QuestionCategory = styled.span`
 `;
 
 export const QuestionText = styled.h2`
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 600;
     line-height: 1.4;
 `;
@@ -36,11 +36,11 @@ export const AnswerOption = styled.button`
     gap: 12px;
 
     width: 100%;
-    min-height: 56px;
+    min-height: 46px;
     padding: 14px 16px;
 
     text-align: left;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
 
     border-radius: 10px;

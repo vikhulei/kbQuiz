@@ -17,12 +17,26 @@ function App() {
 
   const [questions, setQuestions] = useState(allQuestions)
   const [currentIndex, setCurrentIndex] = useState(0)
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
   // 4. Derived values
   const currentQuestion = questions[currentIndex];
   const totalQuestions = questions.length;
 
   // 5. Event handlers and quiz logic
+  const handleCategoryChange = (category) => {
+
+    setSelectedCategory(category);
+
+    const filteredQuestions = category === "all"
+      ? allQuestions
+      : allQuestions.filter(
+        question => question.category === category
+      );
+
+    setQuestions(filteredQuestions);
+    setCurrentIndex(0);
+  };
 
   // 6. Effects
 
@@ -32,7 +46,11 @@ function App() {
       <GlobalStyles />
       <QuizContainer>
         <HeaderSection />
-        <CategorySelector />
+        <CategorySelector
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onCategoryChange={handleCategoryChange}
+        />
         <ProgressSection />
         <QuestionCard
           key={currentQuestion?.id}
@@ -44,7 +62,7 @@ function App() {
         <ActionButton
           label="Next Question"
           disabled={true}
-          // onClick={() => console.log("Next question")}
+        // onClick={() => console.log("Next question")}
         />
 
       </QuizContainer>

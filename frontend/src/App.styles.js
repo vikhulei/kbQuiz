@@ -14,157 +14,78 @@ export const QuizContainer = styled.main`
     gap: 16px;
 `;
 
-export const Header = styled.header`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4px;
-`;
 
-export const Brand = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 12px;
 
-    svg {
-        color: var(--color-primary);
-    }
-`;
 
-export const AppTitle = styled.h1`
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.2;
-`;
 
-export const SettingsButton = styled.button`
-    display: flex;
-    align-items: center;
-    justify-content: center;
+// export const ProgressSection = styled.section`
+//     display: flex;
+//     flex-direction: column;
+//     gap: 12px;
+// `;
 
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
+// export const ProgressRow = styled.div`
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+// `;
 
-    transition: background-color 0.2s;
+// export const QuestionCounter = styled.span`
+//     font-size: 16px;
+//     font-weight: 600;
+// `;
 
-    &:hover {
-        background-color: var(--color-surface);
-    }
-`;
+// export const ShuffleButton = styled.button`
+//     display: flex;
+//     align-items: center;
+//     gap: 6px;
+//     padding: 4px 0;
 
-export const CategoryWrapper = styled.div`
-    position: relative;
-    display: flex;
-    align-items: center;
+//     color: var(--color-primary);
+//     font-size: 14px;
+// `;
 
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-`;
+// export const ScoreGroup = styled.div`
+//     display: flex;
+//     align-items: center;
+//     gap: 16px;
+// `;
 
-export const CategoryIcon = styled.div`
-    position: absolute;
-    left: 16px;
+// export const ScoreItem = styled.span`
+//     display: flex;
+//     align-items: center;
+//     gap: 6px;
 
-    display: flex;
-    align-items: center;
+//     font-size: 14px;
+//     font-weight: 500;
 
-    color: var(--color-primary);
-    pointer-events: none;
-`;
+//     color: ${({ $correct }) =>
+//         $correct
+//             ? "var(--color-success)"
+//             : "var(--color-error)"};
+// `;
 
-export const CategorySelect = styled.select`
-    width: 100%;
-    min-height: 54px;
-    padding: 14px 16px 14px 48px;
+// export const ProgressPercentage = styled.span`
+//     font-size: 14px;
+//     color: var(--color-text-secondary);
+// `;
 
-    background-color: transparent;
-    color: var(--color-text);
+// export const ProgressTrack = styled.div`
+//     width: 100%;
+//     height: 8px;
 
-    border: none;
-    border-radius: 10px;
+//     background-color: var(--color-surface);
+//     border-radius: 10px;
+//     overflow: hidden;
+// `;
 
-    font-size: 16px;
-    font-weight: 500;
+// export const ProgressFill = styled.div`
+//     width: ${({ $progress }) => $progress}%;
+//     height: 100%;
 
-    cursor: pointer;
-    color-scheme: dark;
+//     background-color: var(--color-primary);
+//     border-radius: 10px;
 
-    option {
-        background-color: var(--color-surface);
-        color: var(--color-text);
-    }
-`;
-
-export const ProgressSection = styled.section`
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-`;
-
-export const ProgressRow = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-`;
-
-export const QuestionCounter = styled.span`
-    font-size: 16px;
-    font-weight: 600;
-`;
-
-export const ShuffleButton = styled.button`
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 0;
-
-    color: var(--color-primary);
-    font-size: 14px;
-`;
-
-export const ScoreGroup = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 16px;
-`;
-
-export const ScoreItem = styled.span`
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    font-size: 14px;
-    font-weight: 500;
-
-    color: ${({ $correct }) =>
-        $correct
-            ? "var(--color-success)"
-            : "var(--color-error)"};
-`;
-
-export const ProgressPercentage = styled.span`
-    font-size: 14px;
-    color: var(--color-text-secondary);
-`;
-
-export const ProgressTrack = styled.div`
-    width: 100%;
-    height: 8px;
-
-    background-color: var(--color-surface);
-    border-radius: 10px;
-    overflow: hidden;
-`;
-
-export const ProgressFill = styled.div`
-    width: ${({ $progress }) => $progress}%;
-    height: 100%;
-
-    background-color: var(--color-primary);
-    border-radius: 10px;
-
-    transition: width 0.3s ease;
-`;
+//     transition: width 0.3s ease;
+// `;
 

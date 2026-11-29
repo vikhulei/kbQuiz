@@ -260,9 +260,7 @@ function App() {
     handleRestartQuiz();
   };
 
-  // 6. Effects
 
-  // 7. Render
   return (
     <>
       <GlobalStyles />
@@ -316,8 +314,6 @@ function App() {
             />
           </>
         ) : (
-
-
           <>
             <ProgressSection
               currentIndex={currentIndex}

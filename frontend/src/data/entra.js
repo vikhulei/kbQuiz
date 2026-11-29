@@ -1,18 +1,5 @@
 const entraQuestions = [
-    {
-        "id": "entra-001",
-        "type": "multiple-choice",
-        "category": "Entra ID",
-        "question": "Which feature provides just-in-time privileged role activation?",
-        "options": [
-            "Conditional Access",
-            "Privileged Identity Management",
-            "Access Reviews",
-            "Identity Protection"
-        ],
-        "answer": "Privileged Identity Management",
-        "explanation": "PIM provides time-limited activation of eligible privileged role assignments."
-    },
+
     {
         "id": "entra-002",
         "type": "true-false",

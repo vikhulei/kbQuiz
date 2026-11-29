@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const ProgressSectionWrapper = styled.section`
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 5px;
 `;
 
 export const ProgressRow = styled.div`

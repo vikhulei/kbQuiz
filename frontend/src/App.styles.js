@@ -7,13 +7,14 @@ export const QuizContainer = styled.main`
     transform: translate(-50%, -50%);
     width: 100%;
     max-width: var(--app-width);
+    min-height: 90vh;
 
     margin: 0 auto;
     padding: var(--app-padding);
 
     display: flex;
     flex-direction: column;
-    gap: var(--section-gap);
+    gap: 5px;
 
     background-color: var(--color-app);
     @media (max-width: 800px) {

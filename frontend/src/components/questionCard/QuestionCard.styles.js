@@ -3,9 +3,9 @@ import styled from "styled-components";
 export const Card = styled.section`
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 5px;
 
-    padding: 20px;
+    padding: 10px;
     background-color: var(--color-card);
     border-radius: 16px;
 `;
@@ -37,7 +37,7 @@ export const AnswerOption = styled.button`
 
     width: 100%;
     min-height: 46px;
-    padding: 14px 16px;
+    padding: 4px 16px;
 
     text-align: left;
     font-size: 14px;

@@ -1,11 +1,13 @@
 import networkingQuestions from "./networking";
 import entraQuestions from "./entra";
 import virtualizationQuestions from "./virtualization";
+import exchangeQuestions from "./exchange"
 
 export const allQuestions = [
     ...networkingQuestions,
     ...entraQuestions,
-    ...virtualizationQuestions
+    ...virtualizationQuestions,
+    ...exchangeQuestions
 ];
 
 export const categories = [

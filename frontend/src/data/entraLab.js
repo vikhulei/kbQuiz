@@ -140,3 +140,5 @@ const entraLabQuestions = [
         "answer": "1. Create or select a lab Log Analytics workspace.\n2. In Entra diagnostic settings, select AuditLogs and SignInLogs and send them to the workspace.\n3. Generate a controlled failed sign-in and allow ingestion time.\n4. Run KQL: SigninLogs | where TimeGenerated > ago(24h) | where ResultType != \"0\" | project TimeGenerated, UserPrincipalName, AppDisplayName, ResultType, ResultDescription. Review retention and ingestion costs."
     }
 ];
+
+export default entraLabQuestions;

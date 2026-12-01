@@ -1,4 +1,4 @@
-const entraQuestions = [
+const entraLabQuestions = [
     {
         "id": "entra-051",
         "type": "flashcard",

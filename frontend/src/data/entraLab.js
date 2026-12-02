@@ -3,142 +3,143 @@ const entraLabQuestions = [
         "id": "entra-051",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Hybrid identity: A new OU containing 10 test users is not synchronising. Identify the cause and enable synchronisation for that OU.",
-        "answer": "1. Check the Entra Connect Sync server and current OU filtering.\n2. Confirm the test OU is in scope using the configuration wizard; review pending changes before applying.\n3. Run Start-ADSyncSyncCycle -PolicyType Initial on the sync server if required after filtering changes.\n4. Check Synchronization Service Manager for export errors and confirm the users appear in Entra. Avoid excluding existing production OUs."
+        "question": "Hybrid identity: Review an existing synchronised user and determine which attributes are managed on-premises.",
+        "answer": "Open Entra Lab > Users and select an authorised existing synchronised user. Review on-premises sync enabled, last sync time, UPN and available on-premises attributes. Compare with a cloud-only user. Identify which attributes are mastered on-premises; do not edit either account. Tenant-side information cannot establish OU filtering or connector health conclusively."
     },
     {
         "id": "entra-052",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Hybrid authentication: In a PTA lab, investigate whether authentication can continue if one authentication agent becomes unavailable.",
-        "answer": "1. Check agent health under Entra Connect and confirm at least two healthy agents exist.\n2. In an isolated lab, stop one agent service.\n3. Test a fresh sign-in with a synchronised test account and inspect sign-in logs.\n4. Restore the agent and confirm health. PHS is not an automatic PTA failover mechanism."
+        "question": "Hybrid authentication: Determine which hybrid authentication methods are configured in the tenant.",
+        "answer": "Open Entra Lab > Entra Connect and review the available sync and authentication overview, including PTA agent status and PHS status if exposed. Check an existing synchronised user’s sign-in authentication details. Distinguish enabled methods from the actual method used. Do not access sync servers, stop agents or change settings; record anything not visible as unverified."
     },
     {
         "id": "entra-053",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Groups and licensing: A test user receives a licence from two groups with different service plans. Determine the effective services and remove one assignment safely.",
-        "answer": "1. Create two test licensing groups with available licences and different enabled service plans in Microsoft 365 admin center.\n2. Add the test user to both groups.\n3. Inspect assignment sources and effective service plans.\n4. Remove one membership and verify that services granted by the remaining group persist."
+        "question": "Groups and licensing: Investigate how an existing user receives licences and whether group membership is dynamic.",
+        "answer": "Open an existing user and review group memberships and licence assignment information where visible. Inspect the relevant group’s type, membership type, dynamic rule and sync status. Identify direct versus inherited licensing if shown; otherwise note that detailed licensing administration may require Microsoft 365 admin centre access. Do not change memberships or licences."
     },
     {
         "id": "entra-054",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Administrative units: Delegate password administration for test users in one office without granting tenant-wide helpdesk permissions.",
-        "answer": "1. Create an administrative unit and add the office test users.\n2. Assign Helpdesk Administrator at the administrative unit scope to a test administrator.\n3. Test a permitted reset for an ordinary in-scope user and an out-of-scope user.\n4. Confirm scope limitations and remove the test assignment."
+        "question": "Administrative units: Review how administrative permissions are delegated to a specific office or department.",
+        "answer": "Open Entra Lab > Administrative units. Inspect an existing unit’s members, membership type and scoped role assignments. Compare a scoped Helpdesk Administrator assignment with a tenant-wide assignment in Roles & administrators. If no unit exists, review the available configuration options without creating one. Do not assign roles or test password resets."
     },
     {
         "id": "entra-055",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Authentication methods: Onboard a test user to passwordless authentication using a Temporary Access Pass.",
-        "answer": "1. Enable Temporary Access Pass and an appropriate passkey method for a pilot group in Authentication methods.\n2. Issue a short-lived TAP to the test user.\n3. Sign in to https://mysignins.microsoft.com/security-info and register a supported passkey.\n4. Test a fresh passwordless sign-in and remove any remaining TAP."
+        "question": "Authentication methods: Review the tenant’s passwordless and MFA methods and determine whether an existing user is eligible for TAP.",
+        "answer": "Open Protection > Authentication methods > Policies. Inspect Microsoft Authenticator, passkeys and Temporary Access Pass targeting and exclusions. Review the selected user’s existing authentication methods or registration details if authorised. Compare group membership with policy scope. Do not issue a TAP, register a method or save changes."
     },
     {
         "id": "entra-056",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Conditional Access: Prevent a pilot user from accessing SharePoint Online from outside an approved public IP range.",
-        "answer": "1. Create a named location using the approved public egress IP range.\n2. Create a policy targeting the pilot group and SharePoint Online; include any network and exclude the approved location.\n3. Set Block access and Report-only; exclude emergency access accounts.\n4. Test with What If and sign-in logs from both networks, then enable only in the lab and verify."
+        "question": "Conditional Access: Draft a policy that blocks SharePoint Online access outside an approved public IP range.",
+        "answer": "Review existing named locations and Conditional Access policies. If the unsaved new-policy form is available, select a hypothetical pilot group, SharePoint Online, any network and exclude an existing approved location; select Block access and Report-only. Review emergency access exclusions and dependencies. Use What If separately to evaluate existing policies, not the unsaved draft. Close and discard the draft; never select Create or Save."
     },
     {
         "id": "entra-057",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Conditional Access: Require a compliant Windows device for a pilot group accessing Exchange Online.",
-        "answer": "1. Confirm an Intune-enrolled test device has a compliance policy and is compliant.\n2. Target the pilot group, Exchange Online and Windows platform in Conditional Access.\n3. Require device to be marked as compliant; exclude emergency access accounts and start in Report-only.\n4. Compare sign-ins from compliant and unmanaged Windows devices before enabling in the lab."
+        "question": "Conditional Access: Determine whether existing policies require compliant Windows devices for Exchange Online.",
+        "answer": "Review existing policies targeting Exchange Online or broader resource sets. Inspect user scope, device platform conditions, grant controls, exclusions and policy state. Use What If with an authorised existing user and Windows scenario. Compare with historical sign-in logs and device compliance information. Do not change policies or enrol devices."
     },
     {
         "id": "entra-058",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Session controls: Configure a pilot application to require reauthentication every four hours and investigate the result.",
-        "answer": "1. Create a Conditional Access policy targeting a test group and supported application.\n2. Set Session > Sign-in frequency to four hours.\n3. Start in Report-only, review impact and enable in the lab.\n4. Test a fresh session and access after the interval; reauthentication occurs when session/token evaluation requires it, not necessarily at the exact four-hour mark."
+        "question": "Session controls: Review existing sign-in frequency settings and plan a four-hour reauthentication policy.",
+        "answer": "Inspect existing Conditional Access session controls and their target applications. In an unsaved new-policy form, select a hypothetical pilot scope and configure Sign-in frequency to four hours. Review interactions with existing policies and note that reauthentication depends on session/token evaluation. Discard the draft without creating or enabling it."
     },
     {
         "id": "entra-059",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "SSPR: A synchronised test user can reset their password in the cloud but the new password does not work on-premises. Diagnose the writeback path.",
-        "answer": "1. Review SSPR audit logs and confirm the reset outcome.\n2. Verify password writeback configuration in Entra and the sync agent, licensing and AD connector permissions.\n3. Check agent event logs, connectivity and AD password policy restrictions.\n4. Repeat the reset and validate the new password against an on-premises resource."
+        "question": "SSPR: Assess whether an existing synchronised user is eligible for self-service password reset and password writeback.",
+        "answer": "Open Password reset and inspect Properties, registration requirements, authentication requirements and On-premises integration. Check the user’s group membership and registration status. Review existing SSPR audit events if available. Record whether writeback is shown as enabled; do not reset or unlock accounts or access the sync server. End-to-end writeback cannot be verified by configuration alone."
     },
     {
         "id": "entra-060",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Devices: Register a personal Windows test VM and join a separate corporate test VM to Entra Lab. Compare their identities.",
-        "answer": "1. Use Access work or school to register the personal VM with a test account.\n2. On a supported separate VM, select Join this device to Microsoft Entra Lab.\n3. Run dsregcmd /status on each and compare AzureAdJoined and WorkplaceJoined.\n4. Compare join type and ownership in Entra Devices; clean up test registrations."
+        "question": "Devices: Compare existing Entra registered, Entra joined and hybrid joined device records.",
+        "answer": "Open Entra Lab > Devices > All devices. Filter by join type and inspect representative existing devices, ownership, enabled state, compliance, management and last activity. Compare the three join types and identify any stale or duplicate records for review only. Do not register, join, disable or delete devices."
     },
     {
         "id": "entra-061",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Enterprise applications: Configure SAML SSO for a test application and diagnose a deliberately incorrect reply URL.",
-        "answer": "1. Use a SAML-capable lab application and create its enterprise application.\n2. Configure entity ID, reply URL, claims and signing certificate using application metadata.\n3. Assign a test user and verify SSO.\n4. Introduce a reply URL mismatch in the lab, inspect the error and sign-in logs, then restore the correct URL."
+        "question": "Enterprise applications: Review an existing SAML SSO configuration and identify likely causes of authentication failure.",
+        "answer": "Open Enterprise applications and select an existing SAML application. Review Properties, assignment requirements, Users and groups, entity ID, reply URL, claims and signing certificate expiry where visible. Examine historical application sign-in failures for relevant errors. Do not use Test SSO, edit claims, change certificates or assign users."
     },
     {
         "id": "entra-062",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "App registrations: Build a test application that reads the signed-in user profile through Microsoft Graph without directory-wide access.",
-        "answer": "1. Register a test public-client application and configure its supported redirect URI.\n2. Add delegated Microsoft Graph User.Read permission; grant consent as permitted.\n3. Authenticate interactively using a supported MSAL client and call GET https://graph.microsoft.com/v1.0/me.\n4. Inspect the token scopes locally without sharing the token; verify no application permissions are granted."
+        "question": "App registrations: Assess an existing application’s Microsoft Graph permissions and authentication configuration.",
+        "answer": "Open App registrations and select an authorised existing application. Review Overview, Authentication and API permissions. Distinguish delegated and application permissions, redirect URIs and consent status. Identify whether permissions appear broader than the documented purpose; confirm with the owner before drawing conclusions. Do not register apps, grant consent or acquire tokens."
     },
     {
         "id": "entra-063",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Application security: Replace a lab application client secret with certificate-based authentication without interrupting access.",
-        "answer": "1. Identify the test app and its existing credential and permissions.\n2. Generate a test certificate, protect its private key and upload the public certificate to the app registration.\n3. Update the test client to authenticate using the certificate and verify token acquisition and authorised API access.\n4. Remove the old secret only after validation and record the certificate expiry."
+        "question": "Application security: Review existing application credentials and identify upcoming expiry or excessive privilege.",
+        "answer": "Open an existing app registration and review Certificates & secrets metadata, expiry dates and credential types. Check Owners and API permissions. Identify expired or soon-to-expire credentials and note whether certificate-based authentication is already used. Do not generate, upload, reveal or remove credentials. Record recommendations only."
     },
     {
         "id": "entra-064",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "External identities: Allow guest collaboration with an approved partner domain while restricting invitations to other domains.",
-        "answer": "1. Review existing external collaboration and cross-tenant access settings.\n2. In an isolated tenant, configure collaboration domain allow-list restrictions for the approved partner.\n3. Test invitations to approved and unapproved domains with authorised test accounts.\n4. Verify results and note that invitation restrictions do not automatically remove existing guests."
+        "question": "External identities: Review guest collaboration restrictions and cross-tenant access for an existing partner.",
+        "answer": "Open External Identities > External collaboration settings and review guest invitation permissions, guest access restrictions and domain restrictions. Inspect Cross-tenant access settings, default inbound/outbound settings and existing partner overrides. Review an existing guest account if authorised. Do not invite guests, add organisations or save settings."
     },
     {
         "id": "entra-065",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Sign-in logs: A pilot user receives an access-denied error after a Conditional Access change. Identify the exact policy and failed control.",
-        "answer": "1. Reproduce the failure and record the correlation ID and time.\n2. Filter Entra sign-in logs by user, application and time.\n3. Inspect failure reason, Conditional Access tab, authentication details and device information.\n4. Use What If to confirm relevant conditions and correct only the intended lab policy."
+        "question": "Sign-in logs: Investigate an existing failed sign-in and identify whether Conditional Access, MFA or device status caused it.",
+        "answer": "Open Monitoring & health > Sign-in logs. Filter historical records by authorised user, time, application and failure status. Inspect error code, failure reason, authentication details, device details and Conditional Access results. Use What If for existing policies if helpful. Record the likely cause and recommended next step; do not reproduce failures or modify policies."
     },
     {
         "id": "entra-066",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Audit logs: Investigate an unexpected privileged role assignment and establish who made the change.",
-        "answer": "1. Create a controlled role assignment to a test account using an authorised administrator.\n2. Filter Audit logs by time, role management category and target.\n3. Inspect initiated by, target resources, modified properties and result.\n4. Export evidence and remove the test assignment; distinguish direct assignments from PIM activation events."
+        "question": "Audit logs: Identify who made an existing group membership, policy or privileged role change.",
+        "answer": "Open Monitoring & health > Audit logs. Filter by date, category and activity or target. Inspect Initiated by, Target resources, Modified properties and result. Distinguish user-initiated actions from service activity where evidence permits. Record the findings in accordance with internal data-handling rules. Do not generate test changes or reverse the action."
     },
     {
         "id": "entra-067",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Identity Protection: Investigate a risky user and decide how to remediate the identity safely.",
-        "answer": "1. Use an existing authorised lab risk detection or a documented sample; do not deliberately compromise credentials.\n2. Review Risky users, Risky sign-ins and Risk detections, including detection type and sign-in context.\n3. Determine whether evidence supports compromise; if confirmed, follow incident response, reset credentials securely and revoke sessions as appropriate.\n4. Verify remediation and risk status; do not dismiss genuine risk merely to clear an alert."
+        "question": "Identity Protection: Review an existing risk detection and propose an appropriate response.",
+        "answer": "Open Protection > Identity Protection and review Risky users, Risky sign-ins and Risk detections where licensed and authorised. Inspect risk level, detection type, timing and related sign-in evidence. Decide whether escalation or further investigation is appropriate. Do not confirm compromise, dismiss risk, reset passwords or revoke sessions. If no events exist, review the available filters and controls only."
     },
     {
         "id": "entra-068",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "PIM: Configure a time-limited eligible role assignment with MFA and justification, then verify privilege removal after deactivation.",
-        "answer": "1. In PIM, select a supported low-impact Entra role and configure activation duration, MFA and justification.\n2. Assign the role as eligible to a test administrator.\n3. Activate it and verify the permitted action.\n4. Deactivate the role, obtain a fresh session and verify access is removed; review PIM audit history."
+        "question": "PIM: Review an existing privileged role’s activation requirements and assignment types.",
+        "answer": "Open Privileged Identity Management > Microsoft Entra roles. Inspect existing eligible and active assignments, role settings, activation duration, MFA or authentication context, justification and approval requirements. Review existing activation or audit history if visible. Do not activate, extend, renew or assign any role, or edit role settings."
     },
     {
         "id": "entra-069",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Access reviews: Review access to a test enterprise application and automatically remove a denied direct assignment.",
-        "answer": "1. Create a test enterprise application with directly assigned test users.\n2. Configure an access review for the application with a designated reviewer and auto-apply results.\n3. Approve one user and deny another; complete the review.\n4. Verify the denied direct assignment is removed and test access using a fresh session."
+        "question": "Access reviews: Examine how an existing access review controls group or application access.",
+        "answer": "Open Identity Governance > Access reviews. Inspect an existing review’s scope, reviewers, recurrence, decision settings and auto-apply configuration. Review historical results if authorised. If no review exists, inspect the unsaved setup form only if available, then discard it. Do not submit decisions, start reviews or apply results."
     },
     {
         "id": "entra-070",
         "type": "flashcard",
         "category": "Entra Lab",
-        "question": "Monitoring: Send Entra audit and sign-in logs to Log Analytics and query failed sign-ins from the last 24 hours.",
-        "answer": "1. Create or select a lab Log Analytics workspace.\n2. In Entra diagnostic settings, select AuditLogs and SignInLogs and send them to the workspace.\n3. Generate a controlled failed sign-in and allow ingestion time.\n4. Run KQL: SigninLogs | where TimeGenerated > ago(24h) | where ResultType != \"0\" | project TimeGenerated, UserPrincipalName, AppDisplayName, ResultType, ResultDescription. Review retention and ingestion costs."
+        "question": "Monitoring: Review existing diagnostic settings and determine whether sign-in and audit logs are retained externally.",
+        "answer": "Open Monitoring & health > Diagnostic settings. Inspect existing enabled log categories and configured destinations such as Log Analytics, storage or Event Hubs. If authorised read access to the existing workspace is available, run a read-only query: SigninLogs | where TimeGenerated > ago(24h) | where ResultType != \"0\" | summarize Failures=count() by AppDisplayName. Otherwise review portal logs only. Do not create diagnostic settings, workspaces or alerts."
     }
 ];
+
 
 export default entraLabQuestions;

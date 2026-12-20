@@ -17,21 +17,6 @@ const exchangeQuestions = [
         answer: "True",
         explanation: "TCP establishes a connection before transmitting data and provides reliable, ordered delivery."
     },
-    {
-        id: "net-003",
-        type: "written",
-        category: "Networking",
-        question: "What is the default port number for HTTPS?",
-        answers: ["443"],
-        explanation: "HTTPS uses port 443 by default."
-    },
-    {
-        id: "net-004",
-        type: "flashcard",
-        category: "Networking",
-        question: "What is the difference between a switch and a router?",
-        answer: "A switch typically connects devices within a local network using MAC addresses. A router connects different networks and forwards packets using IP addresses."
-    }
 ];
 
 export default exchangeQuestions;

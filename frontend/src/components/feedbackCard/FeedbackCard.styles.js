@@ -28,7 +28,7 @@ export const FeedbackHeading = styled.h3`
 export const CorrectAnswer = styled.p`
     font-size: 15px;
     color: var(--color-text);
-
+    white-space: pre-line;
     strong {
         color: var(--color-success);
     }
@@ -38,6 +38,7 @@ export const Explanation = styled.p`
     font-size: 15px;
     line-height: 1.6;
     color: var(--color-text-secondary);
+    white-space: pre-line;
 `;
 
 export const ReviewNotice = styled.div`

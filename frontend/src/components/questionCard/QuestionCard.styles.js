@@ -158,6 +158,7 @@ export const RevealedAnswer = styled.div`
 
     font-size: 16px;
     line-height: 1.6;
+    white-space: pre-line;
 `;
 
 export const AssessmentGroup = styled.div`

@@ -9,7 +9,7 @@ export const QuizContainer = styled.main`
     max-width: var(--app-width);
     min-height: 90vh;
 
-    margin: 0 auto;
+    margin: 50px auto;
     padding: var(--app-padding);
 
     display: flex;

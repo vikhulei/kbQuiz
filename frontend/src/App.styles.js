@@ -2,14 +2,13 @@ import styled from "styled-components";
 
 export const QuizContainer = styled.main`
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
     width: 100%;
     max-width: var(--app-width);
     min-height: 90vh;
 
-    margin: 50px auto;
+    margin: 0px auto;
     padding: var(--app-padding);
 
     display: flex;
